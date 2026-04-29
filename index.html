@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Krause Stone Masonry | Custom Stonework & Masonry</title>
+  <meta name="description" content="Krause Stone Masonry provides custom stonework, fireplaces, outdoor masonry features, restoration, and high-quality masonry craftsmanship." />
+  <style>
+    :root {
+      --charcoal: #171b20;
+      --charcoal-2: #242a31;
+      --stone: #f4f1eb;
+      --warm-stone: #dfd3c0;
+      --red: #e3282f;
+      --red-dark: #b81920;
+      --white: #ffffff;
+      --muted: #667085;
+      --line: rgba(23, 27, 32, 0.12);
+      --shadow: 0 20px 48px rgba(0, 0, 0, 0.16);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--charcoal);
+      background: var(--stone);
+      line-height: 1.6;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1160px, 92%); margin: 0 auto; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(244, 241, 235, .96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(23, 27, 32, .08);
+    }
+    .nav { display: flex; justify-content: space-between; align-items: center; padding: .75rem 0; gap: 1rem; }
+    .logo { display: flex; align-items: center; gap: .7rem; font-weight: 900; font-size: 1.16rem; letter-spacing: -.03em; min-width: 0; }
+    .logo img { width: 50px; height: 50px; border-radius: 50%; box-shadow: 0 8px 20px rgba(227,40,47,.25); flex: 0 0 auto; }
+    nav ul { display: flex; list-style: none; gap: 1rem; font-weight: 800; font-size: .95rem; align-items: center; }
+    nav a:hover { color: var(--red); }
+    .mobile-menu-btn { display: none; background: var(--red); color: white; border: 0; border-radius: 12px; padding: .78rem 1rem; font-weight: 900; min-height: 44px; }
+    .nav-call { color: var(--red); font-weight: 900; white-space: nowrap; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .5rem;
+      padding: .9rem 1.25rem;
+      border-radius: 999px;
+      font-weight: 900;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: .2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+    .btn-primary { background: var(--red); color: white; }
+    .btn-primary:hover { background: var(--red-dark); }
+    .btn-secondary { background: white; color: var(--charcoal); border-color: rgba(255,255,255,.55); }
+    .btn-outline { background: transparent; border-color: rgba(23,27,32,.18); color: var(--charcoal); }
+
+    .hero {
+      min-height: 78vh;
+      display: flex;
+      align-items: center;
+      color: white;
+      background:
+        linear-gradient(90deg, rgba(23,27,32,.90), rgba(23,27,32,.50), rgba(23,27,32,.18)),
+        url('assets/modern-stone-fireplace.jpeg') center/cover;
+      position: relative;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 120px;
+      background: linear-gradient(transparent, var(--stone));
+      pointer-events: none;
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 760px; padding: 5.5rem 0 7rem; }
+    .eyebrow {
+      color: #f4b7ba;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .14em;
+      font-size: .78rem;
+      margin-bottom: .85rem;
+    }
+    .hero h1 { font-size: clamp(2.6rem, 7vw, 5.2rem); line-height: .98; letter-spacing: -.075em; margin-bottom: 1.1rem; }
+    .hero p { font-size: 1.18rem; color: rgba(255,255,255,.88); max-width: 640px; margin-bottom: 1.5rem; }
+    .hero-actions { display: flex; gap: .8rem; flex-wrap: wrap; margin-bottom: 2rem; }
+    .hero-contact { display: flex; gap: .8rem; flex-wrap: wrap; margin-bottom: 1.25rem; }
+    .hero-contact a { background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.22); color: white; padding: .65rem .85rem; border-radius: 999px; font-weight: 800; }
+    .hero-contact a:hover { background: rgba(255,255,255,.22); }
+    .hero-stats { display: grid; grid-template-columns: repeat(3, minmax(120px, 1fr)); gap: .9rem; max-width: 660px; }
+    .stat { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.18); padding: 1rem; border-radius: 18px; }
+    .stat strong { display: block; font-size: 1.2rem; color: white; }
+    .stat span { color: rgba(255,255,255,.78); }
+
+    section { padding: 4.8rem 0; }
+    .section-heading { max-width: 780px; margin-bottom: 2.1rem; }
+    .section-heading.center { text-align: center; margin-inline: auto; }
+    .section-heading h2 { font-size: clamp(2rem, 4vw, 3.35rem); line-height: 1.06; letter-spacing: -.055em; margin-bottom: .8rem; }
+    .section-heading p { color: var(--muted); font-size: 1.08rem; }
+
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; }
+    .service-card {
+      background: white;
+      padding: 1.5rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      box-shadow: 0 12px 28px rgba(0,0,0,.06);
+    }
+    .service-icon { width: 50px; height: 50px; display: grid; place-items: center; border-radius: 16px; background: rgba(227,40,47,.10); color: var(--red); font-size: 1.5rem; margin-bottom: 1rem; }
+    .service-card h3 { font-size: 1.22rem; margin-bottom: .4rem; }
+    .service-card p { color: var(--muted); }
+
+    .feature-section { background: white; }
+    .feature-grid { display: grid; grid-template-columns: .95fr 1.05fr; gap: 3rem; align-items: center; }
+    .feature-image { border-radius: 28px; overflow: hidden; box-shadow: var(--shadow); }
+    .feature-image img { height: 620px; width: 100%; object-fit: cover; }
+    .feature-list { display: grid; gap: 1rem; margin-top: 1.5rem; }
+    .feature-item { display: flex; align-items: flex-start; gap: .9rem; }
+    .check { width: 28px; height: 28px; border-radius: 50%; background: rgba(227,40,47,.12); color: var(--red); display: grid; place-items: center; font-weight: 900; flex: 0 0 auto; }
+    .feature-item strong { display: block; margin-bottom: .15rem; }
+    .feature-item p { color: var(--muted); }
+
+    .gallery-controls { display: flex; flex-wrap: wrap; gap: .75rem; margin-bottom: 1.5rem; }
+    .filter-btn { background: white; border: 1px solid var(--line); border-radius: 999px; padding: .65rem 1rem; font-weight: 900; cursor: pointer; }
+    .filter-btn.active, .filter-btn:hover { background: var(--red); color: white; border-color: var(--red); }
+    .gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+    .project-card { background: white; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); box-shadow: 0 12px 28px rgba(0,0,0,.07); }
+    .project-card img { width: 100%; height: 270px; object-fit: cover; transition: transform .25s ease; }
+    .project-card:hover img { transform: scale(1.035); }
+    .project-content { padding: 1rem; }
+    .project-content h3 { margin-bottom: .25rem; }
+    .project-content p { color: var(--muted); font-size: .95rem; }
+
+    .reviews { background: linear-gradient(135deg, var(--charcoal), var(--charcoal-2)); color: white; }
+    .reviews .section-heading p { color: rgba(255,255,255,.74); }
+    .reviews-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 1.2rem; }
+    .review-panel, .google-panel { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); border-radius: var(--radius); padding: 1.5rem; }
+    .stars { color: #ffc857; font-size: 1.6rem; letter-spacing: .1em; margin: .45rem 0; }
+    .review-card { background: white; color: var(--charcoal); border-radius: 16px; padding: 1rem; margin-top: 1rem; }
+    .review-card p { color: var(--muted); }
+    .google-panel { display: grid; place-items: center; text-align: center; min-height: 280px; }
+    .google-panel code { display: block; white-space: normal; background: rgba(0,0,0,.25); padding: .85rem; border-radius: 12px; margin-top: 1rem; color: rgba(255,255,255,.86); }
+
+    .contact { background: white; }
+    .contact-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 2rem; }
+    .contact-info { display: grid; gap: 1rem; }
+    .contact-card { background: var(--stone); border: 1px solid var(--line); border-radius: 18px; padding: 1.15rem; }
+    .contact-card strong { display: block; margin-bottom: .25rem; }
+    .contact-card p { color: var(--muted); }
+    form { background: var(--stone); padding: 1.5rem; border-radius: var(--radius); border: 1px solid var(--line); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    label { display: block; font-weight: 900; margin-bottom: .35rem; }
+    input, textarea, select { width: 100%; padding: .9rem; border: 1px solid rgba(23,27,32,.16); border-radius: 12px; font: inherit; background: white; margin-bottom: 1rem; }
+    textarea { min-height: 140px; resize: vertical; }
+    .form-note { color: var(--muted); font-size: .9rem; margin-top: .8rem; }
+
+    footer { background: var(--charcoal); color: white; padding: 2rem 0; }
+    .footer-grid { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .footer-brand { display: flex; align-items: center; gap: .75rem; }
+    .footer-brand img { width: 46px; height: 46px; border-radius: 50%; }
+    .footer-links { display: flex; gap: 1rem; flex-wrap: wrap; color: rgba(255,255,255,.74); }
+
+    @media (max-width: 940px) {
+      nav ul {
+        display: none;
+        position: absolute;
+        left: 4%;
+        right: 4%;
+        top: 74px;
+        background: white;
+        color: var(--charcoal);
+        border-radius: 18px;
+        padding: 1rem;
+        box-shadow: var(--shadow);
+        flex-direction: column;
+        align-items: stretch;
+        gap: .2rem;
+      }
+      nav ul.show { display: flex; }
+      nav ul a { display: block; padding: .85rem .65rem; border-radius: 12px; }
+      nav ul a:hover { background: var(--stone); }
+      .mobile-menu-btn { display: inline-flex; align-items: center; justify-content: center; }
+      .services-grid, .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .feature-grid, .reviews-grid, .contact-grid { grid-template-columns: 1fr; }
+      .feature-image img { height: 460px; }
+    }
+    @media (max-width: 620px) {
+      .container { width: min(100% - 28px, 1160px); }
+      .footer-grid { flex-direction: column; align-items: flex-start; }
+      .nav { padding: .6rem 0; }
+      .logo { gap: .55rem; }
+      .logo img { width: 44px; height: 44px; }
+      .logo span { font-size: .98rem; line-height: 1.05; }
+      .hero { min-height: auto; background-position: 58% center; }
+      .hero-content { padding: 3.6rem 0 5rem; }
+      .hero h1 { font-size: clamp(2.25rem, 13vw, 3.4rem); letter-spacing: -.06em; }
+      .hero p { font-size: 1.05rem; }
+      .hero-actions .btn { width: 100%; }
+      .hero-contact { flex-direction: column; gap: .55rem; }
+      .hero-contact a { width: 100%; text-align: center; }
+      .hero-stats, .services-grid, .gallery-grid, .form-row { grid-template-columns: 1fr; }
+      section { padding: 3.4rem 0; }
+      .section-heading h2 { font-size: clamp(1.9rem, 10vw, 2.55rem); }
+      .project-card img { height: 300px; }
+      .feature-image img { height: 380px; }
+      form { padding: 1.1rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#home" class="logo" aria-label="Krause Stone Masonry home">
+        <img src="assets/krause-logo.png" alt="Krause Stone Masonry logo" />
+        <span>Krause Stone Masonry</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <button class="mobile-menu-btn" onclick="toggleMenu()">Menu</button>
+        <ul id="menu">
+          <li><a href="#services">Services</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="https://www.instagram.com/krausestonemasonry?igsh=MWR3b2k0N3Fic2dqMQ==" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a class="nav-call" href="tel:7057169002">705-716-9002</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-content">
+        <p class="eyebrow">Natural stone • Fireplaces • Outdoor masonry • Custom features</p>
+        <h1>Timeless stonework built with care.</h1>
+        <p>Krause Stone Masonry creates clean, durable, and beautifully detailed stone masonry for modern homes, cottages, fireplaces, outdoor structures, and custom projects across Simcoe Muskoka.</p>
+        <div class="hero-contact" aria-label="Quick contact links">
+          <a href="tel:7057169002">Call 705-716-9002</a>
+          <a href="mailto:krausestonemasonry@gmail.com">krausestonemasonry@gmail.com</a>
+          <a href="https://www.instagram.com/krausestonemasonry?igsh=MWR3b2k0N3Fic2dqMQ==" target="_blank" rel="noopener">@krausestonemasonry</a>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#contact">Request a Quote</a>
+          <a class="btn btn-secondary" href="#gallery">View Project Gallery</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><strong>Custom</strong><span>stone features</span></div>
+          <div class="stat"><strong>Interior</strong><span>fireplace work</span></div>
+          <div class="stat"><strong>Exterior</strong><span>stone projects</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-heading center">
+          <p class="eyebrow">Our Services</p>
+          <h2>Quality stone masonry for distinctive spaces.</h2>
+          <p>From statement fireplaces to outdoor stone features, each project is built with attention to pattern, proportion, durability, and finish.</p>
+        </div>
+        <div class="services-grid">
+          <article class="service-card"><div class="service-icon">▰</div><h3>Custom Stonework</h3><p>Natural stone walls, features, cladding, pillars, and detailed stone layouts for residential spaces.</p></article>
+          <article class="service-card"><div class="service-icon">⌂</div><h3>Fireplaces & Chimneys</h3><p>Interior fireplace surrounds, feature walls, hearths, chimney facing, and restoration-style stonework.</p></article>
+          <article class="service-card"><div class="service-icon">▧</div><h3>Outdoor Masonry</h3><p>Outdoor kitchens, pool houses, landscape walls, patios, steps, walkways, and exterior features.</p></article>
+          <article class="service-card"><div class="service-icon">◫</div><h3>Veneer & Facades</h3><p>Clean stone veneer installations that add texture, warmth, and curb appeal to homes and cottages.</p></article>
+          <article class="service-card"><div class="service-icon">▤</div><h3>Repairs & Restoration</h3><p>Masonry repair, repointing, replacement stone, and thoughtful updates to existing brick or stonework.</p></article>
+          <article class="service-card"><div class="service-icon">★</div><h3>Feature Projects</h3><p>Unique masonry projects designed around the look, feel, and function of your home or property.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature-section" id="about">
+      <div class="container feature-grid">
+        <div class="feature-image"><img src="assets/log-home-stone-fireplace-front.jpeg" alt="Custom stone fireplace by Krause Stone Masonry" /></div>
+        <div>
+          <p class="eyebrow">About Krause Stone Masonry</p>
+          <div class="section-heading">
+            <h2>Craftsmanship that becomes part of the home.</h2>
+            <p>Krause Stone Masonry focuses on custom stonework that feels solid, balanced, and built to last. Whether the project is a large fireplace, a modern stone wall, or an exterior masonry feature, the goal is careful workmanship and a finished product that fits the space.</p>
+          </div>
+          <div class="feature-list">
+            <div class="feature-item"><span class="check">✓</span><div><strong>Detailed stone layout</strong><p>Stone size, shape, colour, and pattern are considered so the final work feels natural and intentional.</p></div></div>
+            <div class="feature-item"><span class="check">✓</span><div><strong>Clean modern finish</strong><p>Projects are built to complement both rustic cottage spaces and modern home designs.</p></div></div>
+            <div class="feature-item"><span class="check">✓</span><div><strong>Interior and exterior work</strong><p>From fireplace features to outdoor buildings, Krause Stone Masonry works across a range of residential masonry projects.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Project Gallery</p>
+          <h2>Recent stone masonry work.</h2>
+          <p>This gallery uses the photos you provided. Add future project photos by copying one of the project cards in the HTML.</p>
+        </div>
+        <div class="gallery-controls" aria-label="Gallery filters">
+          <button class="filter-btn active" onclick="filterGallery('all', this)">All</button>
+          <button class="filter-btn" onclick="filterGallery('fireplace', this)">Fireplaces</button>
+          <button class="filter-btn" onclick="filterGallery('outdoor', this)">Outdoor</button>
+          <button class="filter-btn" onclick="filterGallery('modern', this)">Modern</button>
+        </div>
+        <div class="gallery-grid">
+          <article class="project-card" data-category="outdoor"><img src="assets/outdoor-stone-building.jpeg" alt="Outdoor stone masonry building and patio" /><div class="project-content"><h3>Outdoor Stone Building</h3><p>Exterior stonework with patio detailing and a clean cottage-style finish.</p></div></article>
+          <article class="project-card" data-category="modern"><img src="assets/modern-stone-fireplace.jpeg" alt="Modern interior stone fireplace feature wall" /><div class="project-content"><h3>Modern Fireplace Feature</h3><p>Floor-to-ceiling stone feature with a clean contemporary layout.</p></div></article>
+          <article class="project-card" data-category="fireplace"><img src="assets/log-home-stone-fireplace-angle.jpeg" alt="Stone fireplace in a log home shown from an angle" /><div class="project-content"><h3>Log Home Stone Fireplace</h3><p>Natural stone fireplace built to match a warm rustic interior.</p></div></article>
+          <article class="project-card" data-category="fireplace"><img src="assets/log-home-stone-fireplace-front.jpeg" alt="Front view of custom stone fireplace in a log home" /><div class="project-content"><h3>Custom Fireplace Front</h3><p>Balanced stone patterning with hearth and mantel detailing.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="reviews" id="reviews">
+      <div class="container">
+        <div class="section-heading center">
+          <p class="eyebrow">Reviews</p>
+          <h2>See what customers are saying.</h2>
+          <p>Once you have the Google Business Profile review link, replace the placeholder link below with the direct review page.</p>
+        </div>
+        <div class="reviews-grid">
+          <div class="review-panel">
+            <h3>Built on quality and trust.</h3>
+            <div class="stars">★★★★★</div>
+            <p>Add real review text here once available, or connect this section to a Google review widget.</p>
+            <div class="review-card"><strong>“Beautiful stonework and excellent attention to detail.”</strong><p>Placeholder review. Replace this with a real customer comment.</p></div>
+            <div class="review-card"><strong>“Professional, clean, and the final result looks amazing.”</strong><p>Placeholder review. Replace this with a real customer comment.</p></div>
+          </div>
+          <div class="google-panel">
+            <div>
+              <h3>Google Reviews Link / Embed Area</h3>
+              <p style="margin: .65rem 0 1rem; color: rgba(255,255,255,.78);">Use the button for now, or paste a review widget embed code into this box later.</p>
+              <a class="btn btn-primary" href="https://www.google.com/search?q=Krause+Stone+Masonry+Google+reviews" target="_blank" rel="noopener">View Google Reviews</a>
+              <code>&lt;!-- Paste Google review widget embed code here --&gt;</code>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container contact-grid">
+        <div>
+          <p class="eyebrow">Contact</p>
+          <div class="section-heading">
+            <h2>Request a quote for your next stone masonry project.</h2>
+            <p>Tell us a bit about the project and Krause Stone Masonry will follow up. You can also call, email, or connect through Instagram.</p>
+          </div>
+          <div class="contact-info">
+            <div class="contact-card"><strong>Phone</strong><p><a href="tel:7057169002">705-716-9002</a></p></div>
+            <div class="contact-card"><strong>Email</strong><p><a href="mailto:krausestonemasonry@gmail.com">krausestonemasonry@gmail.com</a></p></div>
+            <div class="contact-card"><strong>Instagram</strong><p><a href="https://www.instagram.com/krausestonemasonry?igsh=MWR3b2k0N3Fic2dqMQ==" target="_blank" rel="noopener">@krausestonemasonry</a></p></div>
+            <div class="contact-card"><strong>Facebook</strong><p><a href="https://www.facebook.com/share/18c3XN9EcJ/?mibextid=wwXIfr" target="_blank" rel="noopener">Krause Stone Masonry on Facebook</a></p></div>
+            <div class="contact-card"><strong>Service Area</strong><p>Simcoe Muskoka and surrounding communities.</p></div>
+          </div>
+        </div>
+        <form action="https://formsubmit.co/krausestonemasonry@gmail.com" method="POST">
+          <input type="hidden" name="_subject" value="New quote request from Krause Stone Masonry website" />
+          <input type="hidden" name="_captcha" value="false" />
+          <input type="hidden" name="_template" value="table" />
+          <div class="form-row">
+            <div><label for="name">Name</label><input id="name" name="Name" type="text" placeholder="Your name" required /></div>
+            <div><label for="phone">Phone</label><input id="phone" name="Phone" type="tel" placeholder="Your phone number" required /></div>
+          </div>
+          <label for="email">Email</label><input id="email" name="Email" type="email" placeholder="Your email address" required />
+          <label for="project">Project Type</label>
+          <select id="project" name="Project Type">
+            <option>Custom stonework</option>
+            <option>Fireplace or chimney</option>
+            <option>Outdoor masonry</option>
+            <option>Stone veneer or facade</option>
+            <option>Repair or restoration</option>
+            <option>Other</option>
+          </select>
+          <label for="message">Project Details</label><textarea id="message" name="Project Details" placeholder="Tell us about the work you need done."></textarea>
+          <button class="btn btn-primary" type="submit">Send Request</button>
+          <p class="form-note">This form sends the request directly to Krause Stone Masonry by email when the site is live. You can also call, email, or message on Instagram.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <img src="assets/krause-logo.png" alt="Krause Stone Masonry logo" />
+        <div><strong>Krause Stone Masonry</strong><p style="color: rgba(255,255,255,.72);">Custom stone masonry built to last across Simcoe Muskoka.</p></div>
+      </div>
+      <div class="footer-links"><a href="#services">Services</a><a href="#gallery">Gallery</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a><a href="https://www.instagram.com/krausestonemasonry?igsh=MWR3b2k0N3Fic2dqMQ==" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/share/18c3XN9EcJ/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook</a></div>
+    </div>
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById('menu').classList.toggle('show');
+    }
+    function filterGallery(category, button) {
+      const cards = document.querySelectorAll('.project-card');
+      const buttons = document.querySelectorAll('.filter-btn');
+      buttons.forEach(btn => btn.classList.remove('active'));
+      button.classList.add('active');
+      cards.forEach(card => {
+        const matches = category === 'all' || card.dataset.category === category;
+        card.style.display = matches ? 'block' : 'none';
+      });
+    }
+    document.querySelectorAll('nav a').forEach(link => {
+      link.addEventListener('click', () => document.getElementById('menu').classList.remove('show'));
+    });
+  </script>
+</body>
+</html>
